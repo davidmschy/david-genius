@@ -1,0 +1,29 @@
+{
+  "name": "david-genius",
+  "version": "1.0.0",
+  "description": "AI assistant for David Schy - Telegram bot with Groq integration",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "db:migrate": "node scripts/migrate.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "axios": "^1.6.0",
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/davidmschy/david-genius"
+  },
+  "keywords": ["ai", "telegram", "bot", "groq", "assistant"],
+  "author": "David Schy",
+  "license": "MIT"
+}

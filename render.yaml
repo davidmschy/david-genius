@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: david-genius
+    runtime: node
+    repo: https://github.com/davidmschy/david-genius
+    branch: main
+    buildCommand: npm install
+    startCommand: npm start
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false  # Set manually in Render dashboard
+      - key: GROQ_API_KEY
+        sync: false  # Set manually in Render dashboard
+      - key: DATABASE_URL
+        fromDatabase:
+          name: david-genius-db
+          property: connectionString
+
+databases:
+  - name: david-genius-db
+    databaseName: david_genius
+    user: david_genius
+    plan: starter
